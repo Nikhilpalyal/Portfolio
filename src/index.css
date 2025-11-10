@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.2) rgba(0, 0, 0, 0.8);
+}
+
+html,
+body {
+	overflow-x: hidden;
+	background: #000000;
+	scroll-behavior: smooth !important;
+}
+
+/* Premium Black Theme Animations */
+@keyframes blob {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-20px) scale(1.05);
+	}
+}
+
+@keyframes pulse-glow {
+	0%, 100% {
+		box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), 0 0 40px rgba(255, 255, 255, 0.05);
+	}
+	50% {
+		box-shadow: 0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px rgba(255, 255, 255, 0.1);
+	}
+}
+
+@keyframes slide-in-right {
+	from {
+		opacity: 0;
+		transform: translateX(50px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes slide-in-left {
+	from {
+		opacity: 0;
+		transform: translateX(-50px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes fade-in-up {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: -1000px 0;
+	}
+	100% {
+		background-position: 1000px 0;
+	}
+}
+
+@keyframes border-glow {
+	0%, 100% {
+		border-color: rgba(255, 255, 255, 0.1);
+		box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+	}
+	50% {
+		border-color: rgba(255, 255, 255, 0.3);
+		box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+	}
+}
+
+@keyframes gold-glow {
+	0%, 100% {
+		box-shadow: 0 0 10px rgba(255, 215, 0, 0.15), 0 0 20px rgba(255, 215, 0, 0.1);
+		text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 15px rgba(255, 215, 0, 0.25), 0 0 30px rgba(255, 215, 0, 0.15);
+		text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+	}
+}
+
+@keyframes gold-shimmer {
+	0% {
+		background-position: -200% center;
+	}
+	100% {
+		background-position: 200% center;
+	}
+}
+
+@keyframes gold-border-pulse {
+	0%, 100% {
+		border-color: rgba(255, 215, 0, 0.3);
+		box-shadow: 0 0 5px rgba(255, 215, 0, 0.1);
+	}
+	50% {
+		border-color: rgba(255, 215, 0, 0.5);
+		box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+	}
+}
+
+@keyframes gold-text-shine {
+	0% {
+		background-position: 0% center;
+	}
+	50% {
+		background-position: 100% center;
+	}
+	100% {
+		background-position: 0% center;
+	}
+}
+
+.animate-blob {
+	animation: blob 8s infinite;
+}
+
+.animate-pulse-glow {
+	animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-slide-in-right {
+	animation: slide-in-right 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+	animation: slide-in-left 0.6s ease-out;
+}
+
+.animate-fade-in-up {
+	animation: fade-in-up 0.8s ease-out;
+}
+
+.animate-shimmer {
+	animation: shimmer 2s linear infinite;
+	background: linear-gradient(
+		to right,
+		rgba(255, 255, 255, 0) 0%,
+		rgba(255, 255, 255, 0.1) 50%,
+		rgba(255, 255, 255, 0) 100%
+	);
+	background-size: 1000px 100%;
+}
+
+.animate-border-glow {
+	animation: border-glow 2s ease-in-out infinite;
+}
+
+.animate-gold-glow {
+	animation: gold-glow 3s ease-in-out infinite;
+}
+
+.animate-gold-shimmer {
+	animation: gold-shimmer 3s linear infinite;
+	background: linear-gradient(
+		90deg,
+		rgba(255, 215, 0, 0) 0%,
+		rgba(255, 215, 0, 0.3) 50%,
+		rgba(255, 215, 0, 0) 100%
+	);
+	background-size: 200% 100%;
+}
+
+.animate-gold-border-pulse {
+	animation: gold-border-pulse 4s ease-in-out infinite;
+}
+
+.animate-gold-text-shine {
+	animation: gold-text-shine 3s ease-in-out infinite;
+	background: linear-gradient(
+		90deg,
+		#FFD700 0%,
+		#FFA500 25%,
+		#FFD700 50%,
+		#FFA500 75%,
+		#FFD700 100%
+	);
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.animation-delay-2000 {
+	animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+	animation-delay: 4s;
+}
+
+/* Premium Black Scrollbar Styles */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+	background-color: transparent;
+  }
+  
+  ::-webkit-scrollbar-track {
+	background: rgba(0, 0, 0, 0.8);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.2);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	box-shadow: 
+		inset 0 0 20px rgba(255, 255, 255, 0.1),
+		0 0 10px rgba(255, 255, 255, 0.05);
+	transition: all 0.3s ease;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+	background: rgba(255, 255, 255, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	box-shadow: 
+		inset 0 0 30px rgba(255, 255, 255, 0.15),
+		0 0 15px rgba(255, 255, 255, 0.1);
+  }
+  
+  ::-webkit-scrollbar-thumb:active {
+	background: rgba(255, 255, 255, 0.5);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	box-shadow: 
+		inset 0 0 40px rgba(255, 255, 255, 0.2),
+		0 0 20px rgba(255, 255, 255, 0.15);
+  }
+  
+  ::-webkit-scrollbar-corner {
+	background: transparent;
+  }
+
+  [data-aos] {
+	will-change: transform, opacity !important;
+  }
+
+ @keyframes shine {
+  from {
+	     left: -100%;
+  }
+	  to {
+	    left: 200%;
+	   }
+	 }
+
+	 .animate-shine {
+   animation: shine 1.5s ease-in-out infinite;
+ }
+
+/* Bold Typography Utilities */
+.font-ultra-bold {
+	font-weight: 900;
+}
+
+.text-stroke {
+	-webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+	text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+  
+/*   @media (prefers-color-scheme: dark) {
+	::-webkit-scrollbar-track {
+	  background: rgba(3, 0, 20, 0.6);
+	}
+  } */
+
+
+/* 
+  .container {
+	width: 100%;
+	height: 100%;
+  }
+  
+  .main > div {
+	position: absolute;
+	will-change: transform;
+	border-radius: 50%;
+	background: lightcoral;
+	box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
+	opacity: 0.6;
+  }
+  
+  .main > div:nth-child(1) {
+	width: 60px;
+	height: 60px;
+  }
+  
+  .main > div:nth-child(2) {
+	width: 125px;
+	height: 125px;
+  }
+  
+  .main > div:nth-child(3) {
+	width: 75px;
+	height: 75px;
+  }
+  
+  .main > div::after {
+	content: '';
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: rgba(255, 0, 0, 0.8);
+  }
+  
+  .main > div:nth-child(2)::after {
+	top: 35px;
+	left: 35px;
+	width: 35px;
+	height: 35px;
+  }
+  
+  .main > div:nth-child(3)::after {
+	top: 25px;
+	left: 25px;
+	width: 25px;
+	height: 25px;
+  }
+  
+  .main {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	filter: url('#blob');
+	overflow: hidden;
+	background: transparent;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	cursor: default;
+  } */
